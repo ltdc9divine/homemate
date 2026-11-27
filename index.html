@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Tìm phòng trọ Quận 12 trên Homemate." />
+    <title>Cho thuê phòng trọ Quận 12 | Homemate</title>
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
+    <script src="./app.js?v=4" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href="./" aria-label="Homemate"><img src="./logo.png" alt="Homemate" /></a>
+        <nav class="desktop-nav" aria-label="Điều hướng">
+          <a href="./">Trang chủ</a>
+          <a class="selected" href="#main">Tìm phòng</a>
+          <a href="#owner">Dành cho chủ nhà</a>
+          <a href="#faq">Hợp tác <span>⌄</span></a>
+        </nav>
+        <div class="trust-stats">
+          <div><b>5,426</b><span>CHỦ NHÀ TIN CẬY</span></div>
+          <div><b>284,573</b><span>LƯỢT TẢI APP</span></div>
+          <div><b>631,083</b><span>KHÁCH ĐẶT LỊCH</span></div>
+        </div>
+        <a class="login-link" href="#owner">Đăng nhập</a>
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+
+      <section class="search-panel" aria-label="Tìm kiếm và lọc phòng">
+        <form class="search-row" id="searchForm">
+          <label class="location-select city-select">
+            <span class="pin-icon">⌖</span>
+            <select id="citySelect" aria-label="Tỉnh thành"><option>Tp. Hồ Chí Minh</option></select>
+          </label>
+          <label class="location-select district-select">
+            <select id="districtSelect" aria-label="Quận huyện"><option>Quận 12</option></select>
+          </label>
+          <label class="keyword-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="keyword" type="search" placeholder="Nhập nội dung tìm kiếm" autocomplete="off" />
+          </label>
+          <button class="search-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Tìm kiếm</span></button>
+        </form>
+        <div class="filter-row">
+          <div class="filter-wrap">
+            <button class="filter-button" type="button" data-filter-toggle="typeMenu">Loại phòng <span>⌄</span></button>
+            <div class="filter-menu" id="typeMenu" hidden>
+              <label><input type="checkbox" value="Phòng trọ" data-group="types" /> Phòng trọ</label>
+              <label><input type="checkbox" value="Căn hộ dịch vụ" data-group="types" /> Căn hộ dịch vụ</label>
+              <label><input type="checkbox" value="Ở ghép" data-group="types" /> Ở ghép</label>
+              <b class="mobile-only-filter">Khoảng giá</b>
+              <label class="mobile-only-filter"><input type="checkbox" value="under3" data-group="price" /> Dưới 3 triệu</label>
+              <label class="mobile-only-filter"><input type="checkbox" value="3to5" data-group="price" /> 3 – 5 triệu</label>
+              <label class="mobile-only-filter"><input type="checkbox" value="over5" data-group="price" /> Trên 5 triệu</label>
+              <b class="mobile-only-filter">Tiện ích</b>
+              <label class="mobile-only-filter"><input type="checkbox" value="wifi" data-group="amenities" /> Wifi</label>
+              <label class="mobile-only-filter"><input type="checkbox" value="ac" data-group="amenities" /> Máy lạnh</label>
+              <label class="mobile-only-filter"><input type="checkbox" value="parking" data-group="amenities" /> Chỗ để xe</label>
+              <label class="mobile-only-filter"><input type="checkbox" value="furnished" data-group="amenities" /> Nội thất</label>
+              <button class="mobile-filter-reset" id="mobileFilterReset" type="button">Xóa bộ lọc</button>
+            </div>
+          </div>
+          <div class="filter-wrap">
+            <button class="filter-button" type="button" data-filter-toggle="priceMenu">Khoảng giá <span>⌄</span></button>
+            <div class="filter-menu" id="priceMenu" hidden>
+              <label><input type="checkbox" value="under3" data-group="price" /> Dưới 3 triệu</label>
+              <label><input type="checkbox" value="3to5" data-group="price" /> 3 – 5 triệu</label>
+              <label><input type="checkbox" value="over5" data-group="price" /> Trên 5 triệu</label>
+            </div>
+          </div>
+          <div class="filter-wrap">
+            <button class="filter-button" type="button" data-filter-toggle="amenityMenu">Tiện ích <span>⌄</span></button>
+            <div class="filter-menu" id="amenityMenu" hidden>
+              <label><input type="checkbox" value="wifi" data-group="amenities" /> Wifi</label>
+              <label><input type="checkbox" value="ac" data-group="amenities" /> Máy lạnh</label>
+              <label><input type="checkbox" value="parking" data-group="amenities" /> Chỗ để xe</label>
+              <label><input type="checkbox" value="furnished" data-group="amenities" /> Nội thất</label>
+            </div>
+          </div>
+          <button class="reset-button" id="resetFilters" type="button">Xóa lọc</button>
+        </div>
+      </section>
+    </header>
+
+    <main id="main">
+      <div id="app"></div>
+    </main>
+
+    <nav class="mobile-dock" aria-label="Menu nhanh">
+      <a href="./"><span class="dock-icon">⌂</span><small>Trang chủ</small></a>
+      <a href="#messages"><span class="dock-icon">●</span><small>Nhắn tin</small></a>
+      <a class="dock-search" href="#main"><span class="dock-search-icon">⌕</span><small>Tìm phòng</small></a>
+      <a href="#jobs"><span class="dock-icon">▣</span><small>Tìm việc</small></a>
+      <a href="#account"><span class="dock-icon">●</span><small>Tài khoản</small></a>
+    </nav>
+
+    <footer class="site-footer">
+      <div class="footer-columns">
+        <div class="footer-about">
+          <a class="footer-logo" href="./"><img src="./logo.png" alt="Homemate" /></a>
+          <p>Homemate giúp bạn tìm nơi ở phù hợp và kết nối với chủ nhà.</p>
+        </div>
+        <div><h3>HƯỚNG DẪN</h3><a href="#faq">Điều khoản dịch vụ</a><a href="#faq">Quy chế hoạt động</a><a href="#faq">Giải quyết tranh chấp</a><a href="#faq">Chính sách bảo mật</a></div>
+        <div><h3>DỊCH VỤ</h3><a href="#owner">Hợp tác</a><a href="#owner">Ký gửi CHDV - Nhà trọ</a><a href="#owner">Tuyển dụng</a></div>
+        <div><h3>BẢN ĐỒ</h3><div class="map-placeholder">Quận 12 · TP. Hồ Chí Minh</div></div>
+      </div>
+      <div class="copyright">© 2026 Homemate · Tìm phòng trọ, căn hộ dịch vụ</div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
